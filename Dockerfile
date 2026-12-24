@@ -17,7 +17,7 @@ WORKDIR /build
 
 ARG MAVEN_MIRROR_URL=
 RUN mkdir -p /root/.m2 && if [ -n "$MAVEN_MIRROR_URL" ]; then \
-      printf '%s' "<settings><mirrors><mirror><id>teamdocs-mirror</id><mirrorOf>*</mirrorOf><url>$MAVEN_MIRROR_URL</url></mirror></mirrors></settings>" > /root/.m2/settings.xml; \
+      printf '%s' "<settings><mirrors><mirror><id>qingjian-mirror</id><mirrorOf>*</mirrorOf><url>$MAVEN_MIRROR_URL</url></mirror></mirrors></settings>" > /root/.m2/settings.xml; \
     fi
 
 COPY backend/pom.xml ./
@@ -31,13 +31,13 @@ RUN mvn -q -B -DskipTests package
 FROM eclipse-temurin:17-jre-alpine
 WORKDIR /app
 
-RUN addgroup -S teamdocs && adduser -S teamdocs -G teamdocs \
+RUN addgroup -S qingjian && adduser -S qingjian -G qingjian \
     && mkdir -p /app/data/uploads /app/data/export \
-    && chown -R teamdocs:teamdocs /app
+    && chown -R qingjian:qingjian /app
 
-COPY --from=backend /build/target/teamdocs.jar /app/teamdocs.jar
+COPY --from=backend /build/target/qingjian.jar /app/qingjian.jar
 
-USER teamdocs
+USER qingjian
 EXPOSE 8899
 
 ENV JAVA_OPTS="-Xms256m -Xmx512m" \
@@ -51,4 +51,4 @@ VOLUME ["/app/data/uploads", "/app/data/export"]
 HEALTHCHECK --interval=30s --timeout=5s --start-period=30s --retries=3 \
     CMD wget -q -O - http://127.0.0.1:8899/api/health | grep -q UP || exit 1
 
-ENTRYPOINT ["sh", "-c", "exec java $JAVA_OPTS -jar /app/teamdocs.jar"]
+ENTRYPOINT ["sh", "-c", "exec java $JAVA_OPTS -jar /app/qingjian.jar"]

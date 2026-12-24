@@ -1,17 +1,17 @@
 services:
   db:
     image: postgres:16-alpine
-    container_name: teamdocs-db
+    container_name: qingjian-db
     restart: unless-stopped
     environment:
-      POSTGRES_DB: ${DB_NAME:-teamdocs}
-      POSTGRES_USER: ${DB_USERNAME:-teamdocs}
-      POSTGRES_PASSWORD: ${DB_PASSWORD:-teamdocs_pass}
+      POSTGRES_DB: ${DB_NAME:-qingjian}
+      POSTGRES_USER: ${DB_USERNAME:-qingjian}
+      POSTGRES_PASSWORD: ${DB_PASSWORD:-qingjian_pass}
       TZ: Asia/Shanghai
     volumes:
       - pgdata:/var/lib/postgresql/data
     healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U ${DB_USERNAME:-teamdocs} -d ${DB_NAME:-teamdocs}"]
+      test: ["CMD-SHELL", "pg_isready -U ${DB_USERNAME:-qingjian} -d ${DB_NAME:-qingjian}"]
       interval: 5s
       timeout: 5s
       retries: 20
@@ -24,7 +24,7 @@ services:
       args:
         NPM_REGISTRY: ${NPM_REGISTRY:-https://registry.npmjs.org}
         MAVEN_MIRROR_URL: ${MAVEN_MIRROR_URL:-}
-    container_name: teamdocs-app
+    container_name: qingjian-app
     restart: unless-stopped
     depends_on:
       db:
@@ -33,9 +33,9 @@ services:
       DB_HOST: db
       DB_PORT: 5432
       SERVER_PORT: 8899
-      DB_NAME: ${DB_NAME:-teamdocs}
-      DB_USERNAME: ${DB_USERNAME:-teamdocs}
-      DB_PASSWORD: ${DB_PASSWORD:-teamdocs_pass}
+      DB_NAME: ${DB_NAME:-qingjian}
+      DB_USERNAME: ${DB_USERNAME:-qingjian}
+      DB_PASSWORD: ${DB_PASSWORD:-qingjian_pass}
       JWT_SECRET: ${JWT_SECRET:?JWT_SECRET 未设置，请在 .env 中配置至少 32 字节随机密钥}
       JWT_EXPIRE_DAYS: ${JWT_EXPIRE_DAYS:-7}
       COOKIE_SECURE: ${COOKIE_SECURE:-false}

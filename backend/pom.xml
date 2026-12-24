@@ -11,10 +11,10 @@
         <relativePath/>
     </parent>
 
-    <groupId>com.teamdocs</groupId>
-    <artifactId>teamdocs</artifactId>
+    <groupId>com.qingjian</groupId>
+    <artifactId>qingjian</artifactId>
     <version>1.0.0</version>
-    <name>teamdocs</name>
+    <name>qingjian</name>
     <description>青简 - 轻量级团队私有化文档管理平台</description>
 
     <properties>
@@ -87,7 +87,7 @@
     </dependencies>
 
     <build>
-        <finalName>teamdocs</finalName>
+        <finalName>qingjian</finalName>
         <plugins>
             <plugin>
                 <groupId>org.springframework.boot</groupId>

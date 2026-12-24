@@ -114,7 +114,7 @@
       </div>
 
       <footer class="panel-foot">
-        <span>青简 TeamDocs</span>
+        <span>青简 Qingjian</span>
         <span>数据仅保存在你的服务器</span>
       </footer>
     </section>

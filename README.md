@@ -1,4 +1,4 @@
-# 青简 Qingjian（TeamDocs）
+# 青简 Qingjian
 
 **轻量级、可私有化部署的多人在线文档平台。** 前后端打包为**一个 Java 进程 + 一个 PostgreSQL 数据库**，不依赖任何外部服务、CDN 或对象存储，适合团队在内网或私有服务器上沉淀产品文档、技术方案、会议纪要和知识库。
 
@@ -8,7 +8,7 @@
 [![Vue](https://img.shields.io/badge/Vue-3-42b883.svg)](https://vuejs.org/)
 [![PostgreSQL](https://img.shields.io/badge/PostgreSQL-14%2B-336791.svg)](https://www.postgresql.org/)
 
-> Qingjian (TeamDocs) is a lightweight, self-hosted team documentation platform for teams that want to keep their knowledge base inside their own intranet. One Java process + one PostgreSQL database, no external dependencies.
+> Qingjian is a lightweight, self-hosted team documentation platform for teams that want to keep their knowledge base inside their own intranet. One Java process + one PostgreSQL database, no external dependencies.
 
 ## 功能
 
@@ -81,26 +81,26 @@ docker compose down -v             # 停止并删除容器及数据卷（会清�
 以本地超级用户执行：
 
 ```sql
-CREATE USER teamdocs WITH PASSWORD 'teamdocs_pass';
-CREATE DATABASE teamdocs OWNER teamdocs;
+CREATE USER qingjian WITH PASSWORD 'qingjian_pass';
+CREATE DATABASE qingjian OWNER qingjian;
 ```
 
-默认连接参数：`localhost:5432`，数据库 `teamdocs`，用户 `teamdocs`，密码 `teamdocs_pass`。应用启动时会自动执行 `backend/src/main/resources/schema.sql`（全部使用 `IF NOT EXISTS`，可重复执行）。
+默认连接参数：`localhost:5432`，数据库 `qingjian`，用户 `qingjian`，密码 `qingjian_pass`。应用启动时会自动执行 `backend/src/main/resources/schema.sql`（全部使用 `IF NOT EXISTS`，可重复执行）。
 
 ### 启动后端
 
 ```bash
 cd backend
 mvn -DskipTests package
-java -jar target/teamdocs.jar
+java -jar target/qingjian.jar
 ```
 
 后端默认监听 `http://localhost:8899`。可通过环境变量覆盖默认配置，例如：
 
 ```bash
-DB_HOST=localhost DB_PORT=5432 DB_NAME=teamdocs DB_USERNAME=teamdocs DB_PASSWORD=teamdocs_pass \
+DB_HOST=localhost DB_PORT=5432 DB_NAME=qingjian DB_USERNAME=qingjian DB_PASSWORD=qingjian_pass \
 JWT_SECRET=请替换为至少32字节的随机字符串 \
-java -jar target/teamdocs.jar
+java -jar target/qingjian.jar
 ```
 
 ### 启动前端开发服务器
@@ -127,7 +127,7 @@ npm run build
 
 cd ../backend
 mvn -DskipTests package
-java -jar target/teamdocs.jar
+java -jar target/qingjian.jar
 ```
 
 此时访问 `http://localhost:8899` 即可同时获得前端页面与后端接口；刷新任意前端路由（如 `/app/spaces/1`）会回退到 `index.html`，不会 404。Docker 镜像构建会自动完成上述合并步骤。
@@ -138,9 +138,9 @@ java -jar target/teamdocs.jar
 - `SERVER_PORT`：后端服务监听端口，默认 `8899`
 - `DB_HOST`：PostgreSQL 主机，默认 `localhost`（Compose 中为 `db`）
 - `DB_PORT`：PostgreSQL 端口，默认 `5432`
-- `DB_NAME`：数据库名，默认 `teamdocs`
-- `DB_USERNAME`：数据库用户，默认 `teamdocs`
-- `DB_PASSWORD`：数据库密码，默认 `teamdocs_pass`
+- `DB_NAME`：数据库名，默认 `qingjian`
+- `DB_USERNAME`：数据库用户，默认 `qingjian`
+- `DB_PASSWORD`：数据库密码，默认 `qingjian_pass`
 - `JWT_SECRET`：JWT 签名密钥，**至少 32 字节**；生产环境必须替换
 - `JWT_EXPIRE_DAYS`：登录态有效天数，默认 `7`
 - `COOKIE_SECURE`：登录 Cookie 是否只通过 HTTPS 发送，默认 `false`；启用 HTTPS 后建议设为 `true`
@@ -168,7 +168,7 @@ java -jar target/teamdocs.jar
 ## 接口约定
 
 - 所有接口统一返回 `{"code":200,"message":"ok","data":...}`；异常返回非 2xx 状态码和同样的结构，`data` 可能携带冲突详情。
-- 登录态使用 HttpOnly Cookie `TEAMDOC_TOKEN`（JWT，SameSite=Lax，默认 7 天），同时兼容请求头 `Authorization: Bearer <token>`。
+- 登录态使用 HttpOnly Cookie `QINGJIAN_TOKEN`（JWT，SameSite=Lax，默认 7 天），同时兼容请求头 `Authorization: Bearer <token>`。
 - 所有 `/api/**` 接口都需要登录，仅 `/api/auth/login`、`/api/auth/me`、`/api/health` 公开；每次请求都会查库确认账号仍处于启用状态，停用后已有登录态立即失效。
 - 常用状态码：`400` 参数或业务校验失败，`401` 未登录或登录态失效，`403` 无权限，`404` 资源不存在，`409` 唯一性冲突或文档版本冲突，`500` 服务端异常。
 - 文档保存携带 `version` 做乐观锁；冲突时返回 `409`，`data` 中包含 `currentVersion`、`updatedByName`、`updatedAt`，前端据此弹窗让用户选择重新加载或覆盖保存。
@@ -248,7 +248,7 @@ java -jar target/teamdocs.jar
 ├── backend/                     # Spring Boot 3 后端
 │   ├── pom.xml
 │   └── src/main/
-│       ├── java/com/teamdocs/
+│       ├── java/com/qingjian/
 │       │   ├── auth/            # 登录、JWT、当前用户
 │       │   ├── user/            # 系统用户与管理员接口
 │       │   ├── space/           # 空间、成员、统一权限校验
@@ -295,7 +295,7 @@ java -jar target/teamdocs.jar
 - 上传附件按 UUID 重命名落盘，保留原始文件名仅用于下载展示；扩展名采用白名单并限制大小。附件读取接口必须登录且校验空间成员身份，不暴露物理路径。
 - 公开部署请务必修改默认管理员密码、`DB_PASSWORD` 与 `JWT_SECRET`，并建议在前方放置 Nginx 等反向代理启用 HTTPS，同时将 `COOKIE_SECURE=true`。
 - 服务本身不包含 TLS 终止；如直接暴露到公网，请通过反向代理或内网穿透安全接入。
-- 备份：数据库使用 `docker compose exec db pg_dump -U teamdocs teamdocs > backup.sql`，附件备份 `uploads` 卷（或宿主机挂载目录）；恢复时导入 SQL 并还原附件目录。
+- 备份：数据库使用 `docker compose exec db pg_dump -U qingjian qingjian > backup.sql`，附件备份 `uploads` 卷（或宿主机挂载目录）；恢复时导入 SQL 并还原附件目录。
 
 ## 接口冒烟验证
 
@@ -310,7 +310,7 @@ pwsh ./scripts/smoke-test.ps1 -BaseUrl http://localhost:8899
 ## 常见问题
 
 - **端口被占用**：修改 `.env` 的 `APP_PORT`，或本地启动时使用 `--server.port=8081`。
-- **数据库连接失败**：确认 PostgreSQL 已启动、数据库 `teamdocs` 与用户 `teamdocs` 已创建，且 `DB_HOST / DB_PORT / DB_NAME / DB_USERNAME / DB_PASSWORD` 一致；Docker Compose 下 `app` 会等待 `db` 健康检查通过后再启动。
+- **数据库连接失败**：确认 PostgreSQL 已启动、数据库 `qingjian` 与用户 `qingjian` 已创建，且 `DB_HOST / DB_PORT / DB_NAME / DB_USERNAME / DB_PASSWORD` 一致；Docker Compose 下 `app` 会等待 `db` 健康检查通过后再启动。
 - **上传提示文件过大**：调整 `MAX_FILE_SIZE`（环境变量），同时可在反向代理上放宽请求体大小限制。
 - **忘记管理员密码**：若还有其他系统管理员，可在「用户管理」中重置；若已无可用管理员，可通过数据库恢复或重新初始化数据卷（会清空数据，请先备份）。
 - **Windows 控制台日志中文乱码**：属于终端编码显示问题，接口与页面中文不受影响；可在 PowerShell 中先执行 `chcp 65001`。
