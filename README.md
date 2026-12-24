@@ -64,6 +64,14 @@ docker compose down -v             # 停止并删除容器及数据卷（会清�
 - `NPM_REGISTRY=https://registry.npmmirror.com`
 - `MAVEN_MIRROR_URL=https://maven.aliyun.com/repository/public`
 
+## 使用说明
+
+1. 浏览器访问 `http://<服务器IP>:8899`，使用首次启动创建的管理员账号登录；登录后可在左下角头像菜单进入「用户管理」重置管理员密码并添加子账号。
+2. 在首页或左侧新建空间，点击空间进入文档区；可在左侧面板新建文件夹、文档并拖拽调整层级与顺序。
+3. 打开文档后直接编辑正文，停止输入会自动保存；左侧「目录」可跳转章节，右上角可查看版本历史、导出 Markdown（带附件时打包 zip），在正文中选中文字或打开评论面板可发表评论，附件面板可上传图片与文件并插入正文。
+4. 在任意页面按 `Ctrl + K` 搜索有权限访问的文档；系统管理员可在「用户管理」中为成员分配空间及 OWNER / EDITOR / VIEWER 角色。
+5. 更多接口说明见下文的「接口约定」，部署与安全建议见 [SECURITY.md](SECURITY.md)。
+
 ## 本地开发运行
 
 环境要求：JDK 17、Node.js 18+、PostgreSQL 14+、Maven 3.9+。
@@ -263,11 +271,18 @@ java -jar target/teamdocs.jar
 │   │   └── styles/              # 全局样式与文档排版样式
 │   └── package.json
 ├── scripts/smoke-test.ps1       # 后端接口冒烟脚本（PowerShell 7+）
-├── .github/                     # Issue 模板与 CI
+├── .github/                     # GitHub Issue / PR 模板与 Actions CI
+├── .gitee/                      # Gitee Issue / PR 中文模板
+├── CODE_OF_CONDUCT.md           # 行为准则（Contributor Covenant 2.1）
+├── CONTRIBUTING.md              # 贡献指南
+├── SECURITY.md                  # 安全策略与漏洞报告方式
+├── CHANGELOG.md                 # 更新日志
+├── RELEASE.md                   # GitHub / Gitee 发布与合规说明
 ├── Dockerfile                   # 前端 + 后端多阶段构建，产出单一镜像
 ├── docker-compose.yml           # app + PostgreSQL 编排与健康检查
 ├── .env.example                 # 环境变量示例
 ├── LICENSE                      # Apache License 2.0
+├── NOTICE                       # 商标与版权声明
 └── README.md
 ```
 
@@ -308,11 +323,17 @@ pwsh ./scripts/smoke-test.ps1 -BaseUrl http://localhost:8899
 
 本仓库只包含社区版功能，不包含自助注册、单点登录、审计日志、外链分享、文档级权限、对象存储、Office 在线预览、多租户等商业版能力；社区版不会通过限制人数、空间数或文档数来变相收费。
 
-商业版合作与技术支持请通过 GitHub Issues 或仓库主页公布的联系方式与维护者联系。
+商业版由维护者独立维护，代码不在本仓库中；如需了解商业版或定制支持，请通过仓库主页公布的联系方式联系维护者，社区版的功能范围与贡献渠道不受影响。
+
+## 获取与镜像
+
+本项目在 GitHub 与 Gitee 两个平台同步发布，使用同一份代码与版本标签，Issue 与 Pull Request 在两个平台均可提交。Gitee 用户可直接按本文档的 Docker Compose 或本地开发步骤部署，不依赖 GitHub 专属资源；国内网络可使用 `.env` 中的 npm / Maven 镜像配置加速构建。
+
+两平台的仓库设置、发布步骤与发布前合规检查见 [RELEASE.md](RELEASE.md)。
 
 ## 参与贡献
 
-欢迎提交 Issue 与 Pull Request。提交前请阅读 [CONTRIBUTING.md](CONTRIBUTING.md)；安全问题请按 [SECURITY.md](SECURITY.md) 私下报告，不要公开提交 Issue。
+欢迎提交 Issue 与 Pull Request。提交前请阅读 [CONTRIBUTING.md](CONTRIBUTING.md) 与 [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md)；安全问题请按 [SECURITY.md](SECURITY.md) 私下报告，不要公开提交 Issue。维护者发布新版本时请按 [RELEASE.md](RELEASE.md) 同步 GitHub 与 Gitee。
 
 ## 许可证
 

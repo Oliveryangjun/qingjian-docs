@@ -6,7 +6,12 @@
 
 ## 报告漏洞
 
-请不要通过公开 Issue 报告安全漏洞。请使用 GitHub 仓库的 **Security → Report a vulnerability**（私有安全通告）提交，内容尽量包含：
+请不要通过公开 Issue 报告安全漏洞，也不要在 Gitee / GitHub 的 Issue、PR 或讨论区披露漏洞细节。
+
+- GitHub 用户：请使用仓库的 **Security → Report a vulnerability**（私有安全通告）提交；
+- Gitee 用户：请通过仓库主页公布的维护者联系方式私下联系，或转至 GitHub 仓库的私有安全通告提交。
+
+报告内容尽量包含：
 
 - 影响版本与部署方式
 - 复现步骤或概念验证

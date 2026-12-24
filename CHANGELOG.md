@@ -16,3 +16,4 @@
 - Docker Compose 一键部署，数据卷包含 PostgreSQL、附件与 Markdown 镜像导出目录
 - 后端单元测试：导入解析（Markdown / Word / Excel）与 JWT 登录态
 - PowerShell 接口冒烟脚本（55 项断言）
+- 双平台发布合规文件：GitHub 社区健康文件、`.gitee/` 中文 Issue / PR 模板、`CODE_OF_CONDUCT.md` 与 `RELEASE.md` 发布说明
