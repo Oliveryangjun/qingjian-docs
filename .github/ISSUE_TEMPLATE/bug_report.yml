@@ -1,0 +1,55 @@
+name: Bug 反馈
+description: 报告一个可以复现的问题
+title: "[Bug] "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        感谢反馈！提交前请先搜索是否已有相同问题。安全漏洞请勿公开提交，请按 SECURITY.md 私下报告。
+  - type: textarea
+    id: description
+    attributes:
+      label: 问题描述
+      description: 清楚描述发生了什么，以及你期望的结果。
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: 复现步骤
+      placeholder: |
+        1. 打开……
+        2. 点击……
+        3. 看到……
+    validations:
+      required: true
+  - type: dropdown
+    id: deploy
+    attributes:
+      label: 部署方式
+      options:
+        - Docker Compose
+        - 本地 jar 运行
+        - 本地开发模式（前端 dev server + 后端）
+        - 其他
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: 版本 / 提交
+      placeholder: 例如 v0.1.0 或 commit 短哈希
+  - type: textarea
+    id: logs
+    attributes:
+      label: 日志或截图
+      description: 请粘贴相关日志、浏览器控制台报错或界面截图。
+      render: text
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: 确认
+      options:
+        - label: 我已在最新代码上验证该问题仍然存在
+        - label: 我已搜索过现有 Issue，没有重复反馈

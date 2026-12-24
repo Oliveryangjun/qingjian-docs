@@ -1,0 +1,65 @@
+services:
+  db:
+    image: postgres:16-alpine
+    container_name: teamdocs-db
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ${DB_NAME:-teamdocs}
+      POSTGRES_USER: ${DB_USERNAME:-teamdocs}
+      POSTGRES_PASSWORD: ${DB_PASSWORD:-teamdocs_pass}
+      TZ: Asia/Shanghai
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${DB_USERNAME:-teamdocs} -d ${DB_NAME:-teamdocs}"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+      start_period: 10s
+
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      args:
+        NPM_REGISTRY: ${NPM_REGISTRY:-https://registry.npmjs.org}
+        MAVEN_MIRROR_URL: ${MAVEN_MIRROR_URL:-}
+    container_name: teamdocs-app
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      DB_HOST: db
+      DB_PORT: 5432
+      SERVER_PORT: 8899
+      DB_NAME: ${DB_NAME:-teamdocs}
+      DB_USERNAME: ${DB_USERNAME:-teamdocs}
+      DB_PASSWORD: ${DB_PASSWORD:-teamdocs_pass}
+      JWT_SECRET: ${JWT_SECRET:?JWT_SECRET 未设置，请在 .env 中配置至少 32 字节随机密钥}
+      JWT_EXPIRE_DAYS: ${JWT_EXPIRE_DAYS:-7}
+      COOKIE_SECURE: ${COOKIE_SECURE:-false}
+      STORAGE_DIR: /app/data/uploads
+      DOC_EXPORT_DIR: /app/data/export
+      MAX_FILE_SIZE: ${MAX_FILE_SIZE:-10485760}
+      ADMIN_USERNAME: ${ADMIN_USERNAME:-admin}
+      ADMIN_PASSWORD: ${ADMIN_PASSWORD:-admin123456}
+      ADMIN_DISPLAY_NAME: ${ADMIN_DISPLAY_NAME:-管理员}
+      JAVA_OPTS: ${JAVA_OPTS:--Xms256m -Xmx512m}
+      TZ: Asia/Shanghai
+    ports:
+      - "${APP_PORT:-8899}:8899"
+    volumes:
+      - uploads:/app/data/uploads
+      - exports:/app/data/export
+    healthcheck:
+      test: ["CMD-SHELL", "wget -q -O - http://127.0.0.1:8899/api/health | grep -q UP || exit 1"]
+      interval: 30s
+      timeout: 5s
+      start_period: 30s
+      retries: 3
+
+volumes:
+  pgdata:
+  uploads:
+  exports:

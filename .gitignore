@@ -1,0 +1,25 @@
+# 环境与密钥
+.env
+.env.*
+!.env.example
+backend/data/
+*.log
+logs/
+*.pid
+
+# 构建产物
+backend/target/
+frontend/node_modules/
+frontend/dist/
+backend/src/main/resources/static/
+
+# 在线文档自动导出目录（运行时生成，不要提交）
+文档/
+
+# IDE / 系统
+.idea/
+*.iml
+.vscode/
+.DS_Store
+Thumbs.db
+*.lnk
